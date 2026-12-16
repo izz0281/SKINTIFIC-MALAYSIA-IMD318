@@ -57,7 +57,7 @@
     overlay.hidden = false;
     document.getElementById("sharedLoginForm").reset();
     document.getElementById("sharedUsername").focus();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({top: 0, behavior: "instant"});
   });
 
   document.body.classList.toggle("login-locked", !loggedIn);
@@ -69,7 +69,7 @@ if (!document.getElementById("accessibilityPanel")) {
   const panel = document.createElement("aside");
   panel.className = "accessibility-panel";
   panel.id = "accessibilityPanel";
-  panel.setAttribute("aria-label", "Accessibility options");
+  panel.setAttribute("aria-label","Accessibility options");
   panel.hidden = true;
   panel.innerHTML = `<strong>Accessibility options</strong>
     <button type="button" id="increaseText">Increase text size A+</button>
@@ -80,65 +80,65 @@ if (!document.getElementById("accessibilityPanel")) {
   document.body.appendChild(panel);
 }
 if (!document.getElementById("accessibilityToggle")) {
-  const button = document.createElement("button");
-  button.id = "accessibilityToggle"; button.className = "accessibility-toggle";
-  button.type = "button"; button.textContent = "♿";
-  button.setAttribute("aria-label", "Open accessibility options");
-  button.setAttribute("aria-expanded", "false");
-  button.setAttribute("aria-controls", "accessibilityPanel");
+  const button=document.createElement("button");
+  button.id="accessibilityToggle";button.className="accessibility-toggle";
+  button.type="button";button.textContent="♿";
+  button.setAttribute("aria-label","Open accessibility options");
+  button.setAttribute("aria-expanded","false");
+  button.setAttribute("aria-controls","accessibilityPanel");
   document.body.appendChild(button);
 }
-const aPanel = document.getElementById("accessibilityPanel");
-const aToggle = document.getElementById("accessibilityToggle");
-aToggle?.addEventListener("click", () => {
-  const open = aPanel.hidden; aPanel.hidden = !open; aToggle.setAttribute("aria-expanded", String(open));
+const aPanel=document.getElementById("accessibilityPanel");
+const aToggle=document.getElementById("accessibilityToggle");
+aToggle?.addEventListener("click",()=>{
+ const open=aPanel.hidden;aPanel.hidden=!open;aToggle.setAttribute("aria-expanded",String(open));
 });
-let aScale = 1;
-const applyScale = () => document.documentElement.style.setProperty("--accessibility-scale", String(aScale));
-document.getElementById("increaseText")?.addEventListener("click", () => { aScale = Math.min(1.3, aScale + .1); applyScale(); });
-document.getElementById("decreaseText")?.addEventListener("click", () => { aScale = Math.max(.8, aScale - .1); applyScale(); });
-document.getElementById("contrastToggle")?.addEventListener("click", () => document.body.classList.toggle("high-contrast"));
-document.getElementById("resetAccessibility")?.addEventListener("click", () => { aScale = 1; applyScale(); document.body.classList.remove("high-contrast"); });
+let aScale=1;
+const applyScale=()=>document.documentElement.style.setProperty("--accessibility-scale",String(aScale));
+document.getElementById("increaseText")?.addEventListener("click",()=>{aScale=Math.min(1.3,aScale+.1);applyScale();});
+document.getElementById("decreaseText")?.addEventListener("click",()=>{aScale=Math.max(.8,aScale-.1);applyScale();});
+document.getElementById("contrastToggle")?.addEventListener("click",()=>document.body.classList.toggle("high-contrast"));
+document.getElementById("resetAccessibility")?.addEventListener("click",()=>{aScale=1;applyScale();document.body.classList.remove("high-contrast");});
 
 
 // Optional interface click sound, disabled by default; generated locally with Web Audio.
 if (!document.getElementById("soundToggle")) {
-  const soundButton = document.createElement("button");
-  soundButton.id = "soundToggle"; soundButton.className = "sound-floating";
-  soundButton.type = "button"; soundButton.textContent = "♫";
-  soundButton.title = "Turn interface sound on";
-  soundButton.setAttribute("aria-label", "Turn interface sound on");
-  soundButton.setAttribute("aria-pressed", "false");
+  const soundButton=document.createElement("button");
+  soundButton.id="soundToggle";soundButton.className="sound-floating";
+  soundButton.type="button";soundButton.textContent="♫";
+  soundButton.title="Turn interface sound on";
+  soundButton.setAttribute("aria-label","Turn interface sound on");
+  soundButton.setAttribute("aria-pressed","false");
   document.body.appendChild(soundButton);
 }
-let interfaceSoundEnabled = false;
-let audioContext = null;
-function playInterfaceTone() {
-  if (!interfaceSoundEnabled) return;
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    audioContext = audioContext || new AudioCtx();
-    if (audioContext.state === "suspended") audioContext.resume();
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    oscillator.type = "sine"; oscillator.frequency.value = 740;
-    gain.gain.setValueAtTime(.0001, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.035, audioContext.currentTime + .008);
-    gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + .07);
-    oscillator.connect(gain); gain.connect(audioContext.destination);
-    oscillator.start(); oscillator.stop(audioContext.currentTime + .075);
-  } catch (error) {/* Audio is optional; the website remains fully usable without it. */ }
+let interfaceSoundEnabled=false;
+let audioContext=null;
+function playInterfaceTone(){
+ if(!interfaceSoundEnabled)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  oscillator.type="sine";oscillator.frequency.value=740;
+  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.035,audioContext.currentTime+.008);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.07);
+  oscillator.connect(gain);gain.connect(audioContext.destination);
+  oscillator.start();oscillator.stop(audioContext.currentTime+.075);
+ }catch(error){/* Audio is optional; the website remains fully usable without it. */}
 }
-document.getElementById("soundToggle")?.addEventListener("click", () => {
-  interfaceSoundEnabled = !interfaceSoundEnabled;
-  const button = document.getElementById("soundToggle");
-  button.setAttribute("aria-pressed", String(interfaceSoundEnabled));
-  button.setAttribute("aria-label", interfaceSoundEnabled ? "Turn interface sound off" : "Turn interface sound on");
-  button.title = interfaceSoundEnabled ? "Turn interface sound off" : "Turn interface sound on";
-  button.classList.toggle("sound-enabled", interfaceSoundEnabled);
-  if (interfaceSoundEnabled) playInterfaceTone();
+document.getElementById("soundToggle")?.addEventListener("click",()=>{
+ interfaceSoundEnabled=!interfaceSoundEnabled;
+ const button=document.getElementById("soundToggle");
+ button.setAttribute("aria-pressed",String(interfaceSoundEnabled));
+ button.setAttribute("aria-label",interfaceSoundEnabled?"Turn interface sound off":"Turn interface sound on");
+ button.title=interfaceSoundEnabled?"Turn interface sound off":"Turn interface sound on";
+ button.classList.toggle("sound-enabled",interfaceSoundEnabled);
+ if(interfaceSoundEnabled)playInterfaceTone();
 });
-document.addEventListener("click", event => {
-  if (!event.target.closest("#soundToggle")) playInterfaceTone();
-}, true);
+document.addEventListener("click",event=>{
+ if(!event.target.closest("#soundToggle"))playInterfaceTone();
+},true);
