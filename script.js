@@ -313,7 +313,16 @@ document.getElementById("maskNext")?.addEventListener("click", () => moveCarouse
 const setsTrack = document.getElementById("setsTrack");
 document.querySelector(".set-prev")?.addEventListener("click", () => moveCarousel(setsTrack, -1));
 document.querySelector(".set-next")?.addEventListener("click", () => moveCarousel(setsTrack, 1));
-document.getElementById("textSizeBtn").addEventListener("click", () => document.body.classList.toggle("large-text"));
+const textSizeBtn = document.getElementById("textSizeBtn");
+
+textSizeBtn.addEventListener("click", () => {
+  const isLarge = document.body.classList.toggle("large-text");
+
+  textSizeBtn.textContent = isLarge ? "A−" : "A+";
+  textSizeBtn.title = isLarge ? "Decrease text size" : "Increase text size";
+  textSizeBtn.setAttribute("aria-label", textSizeBtn.title);
+  textSizeBtn.setAttribute("aria-pressed", String(isLarge));
+});
 const topBtn = document.getElementById("backToTop");
 window.addEventListener("scroll", () => topBtn.classList.toggle("visible", window.scrollY > 500));
 topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
