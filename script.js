@@ -1,27 +1,37 @@
 
-// Language selector: uses Google Translate to translate the complete page.
+// Language selector: English, Simplified Chinese, Malay and Tamil.
 const languageSelect=document.getElementById("languageSelect");
 function syncLanguageSelector(){
+ if(!languageSelect) return;
  const match=document.cookie.match(/(?:^|; )googtrans=([^;]+)/);
  if(!match){languageSelect.value="en";return;}
  const target=decodeURIComponent(match[1]).split("/").filter(Boolean).pop();
- languageSelect.value=["en","zh-CN","ms"].includes(target)?target:"en";
+ languageSelect.value=["en","zh-CN","ms","ta"].includes(target)?target:"en";
 }
 function chooseWebsiteLanguage(language){
+ if(!languageSelect) return;
  if(language==="en"){
    document.cookie="googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
    document.cookie="googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain="+location.hostname;
    location.reload();
    return;
  }
- const combo=document.querySelector(".goog-te-combo");
- if(combo){combo.value=language;combo.dispatchEvent(new Event("change"));return;}
- // Google Translate may take a moment to load on slower connections.
- languageSelect.value="en";
- alert("The translation service is still loading. Please try again in a moment.");
+ // Google Translate can take a moment to initialise. Retry briefly without
+ // changing or interrupting the rest of the website's functionality.
+ let attempts=0;
+ const applyTranslation=()=>{
+   const combo=document.querySelector(".goog-te-combo");
+   if(combo){combo.value=language;combo.dispatchEvent(new Event("change"));return;}
+   attempts++;
+   if(attempts<20){setTimeout(applyTranslation,300);}
+   else {languageSelect.value="en";alert("The translation service could not load. Please check your internet connection and try again.");}
+ };
+ applyTranslation();
 }
-languageSelect.addEventListener("change",()=>chooseWebsiteLanguage(languageSelect.value));
-syncLanguageSelector();
+if(languageSelect){
+ languageSelect.addEventListener("change",()=>chooseWebsiteLanguage(languageSelect.value));
+ syncLanguageSelector();
+}
 
 const productData={
 "pdrn-jelly-pad":{title:"PDRN VitaBright Serum Jelly Pad",type:"TONER PAD · PDRN COLLECTION",intro:"The PDRN VitaBright Serum Jelly Pad is identified as one of the six items in the supplied SKINTIFIC PDRN Full Routine Kit visual.",skin:"Refer to the current product packaging and official product listing for complete skin-type guidance.",concerns:["Brightening routine","Hydration"],ingredients:["Refer to the product packaging for the complete ingredient list"],how:"Follow the usage instructions on the product packaging. Avoid use on irritated skin and discontinue if irritation occurs.",url:"https://skintific.my/collections/skincare"},
