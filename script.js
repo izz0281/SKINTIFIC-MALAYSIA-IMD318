@@ -20,9 +20,17 @@ function chooseWebsiteLanguage(language) {
   languageSelect.value = "en";
   alert("The translation service is still loading. Please try again in a moment.");
 }
-languageSelect.addEventListener("change", () => chooseWebsiteLanguage(languageSelect.value));
-syncLanguageSelector();
 
+const textSizeBtn = document.getElementById("textSizeBtn");
+
+textSizeBtn.addEventListener("click", () => {
+  const isLarge = document.body.classList.toggle("large-text");
+
+  textSizeBtn.textContent = isLarge ? "A−" : "A+";
+  textSizeBtn.title = isLarge ? "Decrease text size" : "Increase text size";
+  textSizeBtn.setAttribute("aria-label", textSizeBtn.title);
+  textSizeBtn.setAttribute("aria-pressed", String(isLarge));
+});
 const productData = {
   "pdrn-jelly-pad": { title: "PDRN VitaBright Serum Jelly Pad", type: "TONER PAD · PDRN COLLECTION", intro: "The PDRN VitaBright Serum Jelly Pad is identified as one of the six items in the supplied SKINTIFIC PDRN Full Routine Kit visual.", skin: "Refer to the current product packaging and official product listing for complete skin-type guidance.", concerns: ["Brightening routine", "Hydration"], ingredients: ["Refer to the product packaging for the complete ingredient list"], how: "Follow the usage instructions on the product packaging. Avoid use on irritated skin and discontinue if irritation occurs.", url: "https://skintific.my/collections/skincare" },
   "377-dark-spot-serum": { title: "377 Dark Spot Serum", type: "SERUM · 377 SERIES", intro: "The 377 Dark Spot Serum is shown as a step in the supplied SKINTIFIC four-step routine visual. The visual positions it within a dark-spot and uneven-tone routine.", skin: "Refer to the current product packaging and official product listing for complete skin-type guidance.", concerns: ["Dark-spot care", "Uneven-looking tone"], ingredients: ["Refer to the product packaging for the complete ingredient list"], how: "Follow the product label and official usage directions. Introduce targeted skincare gradually and use sunscreen during the day.", url: "https://skintific.my/collections/skincare" },
