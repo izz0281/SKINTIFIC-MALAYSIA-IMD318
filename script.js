@@ -5,7 +5,7 @@ function syncLanguageSelector() {
   const match = document.cookie.match(/(?:^|; )googtrans=([^;]+)/);
   if (!match) { languageSelect.value = "en"; return; }
   const target = decodeURIComponent(match[1]).split("/").filter(Boolean).pop();
-  languageSelect.value = ["en", "zh-CN", "ms"].includes(target) ? target : "en";
+languageSelect.value=["en","zh-CN","ms","ta"].includes(target)?target:"en";
 }
 function chooseWebsiteLanguage(language) {
   if (language === "en") {
